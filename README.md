@@ -33,6 +33,13 @@ Basado en `/spec` y `/spec-impl`, siguiendo las buenas prácticas recomendadas e
 npx skills@latest add Klerith/fernando-skills
 ```
 
+## Revisión de pull requests
+
+`.github/workflows/claude.yml` hace que Claude responda en un PR cuando alguien con acceso al repositorio lo menciona, p. ej. `@claude revisa este PR`. Solo comenta: no modifica código. No actúa en PRs de forks. Requiere:
+
+1. Instalar la [GitHub App de Claude](https://github.com/apps/claude) en el repositorio.
+2. Crear el secreto `CLAUDE_CODE_OAUTH_TOKEN` con el token que genera `claude setup-token`.
+
 ## Arquitectura
 
 - **App Router** en `app/`; el alias `@/*` apunta a la raíz del repo.
