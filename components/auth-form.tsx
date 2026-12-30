@@ -29,12 +29,12 @@ export function AuthForm() {
   const submit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     signIn(name);
-    router.push("/");
+    router.push("/games");
   };
 
   const playAsGuest = () => {
     signOut();
-    router.push("/");
+    router.push("/games");
   };
 
   return (
