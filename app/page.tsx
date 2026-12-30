@@ -1,16 +1,21 @@
-import { Library } from "@/components/library";
+import { Activity } from "@/components/home/activity";
+import { Features } from "@/components/home/features";
+import { FinalCta } from "@/components/home/final-cta";
+import { GamesPreview } from "@/components/home/games-preview";
+import { Hero } from "@/components/home/hero";
+import { Pricing } from "@/components/home/pricing";
+import { Stats } from "@/components/home/stats";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="fade-in">
-      <section className="av-hero">
-        <h1 className="flicker">ARCADE VAULT</h1>
-        <div className="sub">
-          INSERTA UNA MONEDA PARA JUGAR <span className="blink">_</span>
-        </div>
-      </section>
-
-      <Library />
+    <div className="home fade-in">
+      <Hero />
+      <Features />
+      <GamesPreview />
+      <Stats />
+      <Activity />
+      <Pricing />
+      <FinalCta />
     </div>
   );
 }
