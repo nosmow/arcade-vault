@@ -1,16 +1,30 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "@/components/session-provider";
 import type { Game } from "@/lib/games";
 
 const LIVES = 3;
+const TICK_MS = 220;
+const POINTS_PER_LEVEL = 2500;
 
 export function GamePlayer({ game }: { game: Game }) {
   const { user } = useSession();
   const playerName = user?.name ?? "INVITADO";
-  const score = 0;
-  const level = 1;
+  const [score, setScore] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const level = 1 + Math.floor(score / POINTS_PER_LEVEL);
+
+  // Partida simulada: suma entre 10 y 99 puntos por tick.
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(
+      () => setScore((s) => s + 10 + Math.floor(Math.random() * 90)),
+      TICK_MS,
+    );
+    return () => clearInterval(timer);
+  }, [paused]);
 
   return (
     <div className="av-player fade-in">
@@ -36,8 +50,12 @@ export function GamePlayer({ game }: { game: Game }) {
           </div>
         </div>
         <div className="hud-actions">
-          <button type="button" className="btn yellow">
-            PAUSA
+          <button
+            type="button"
+            className="btn yellow"
+            onClick={() => setPaused((p) => !p)}
+          >
+            {paused ? "REANUDAR" : "PAUSA"}
           </button>
           <button type="button" className="btn magenta">
             FIN
@@ -57,6 +75,29 @@ export function GamePlayer({ game }: { game: Game }) {
             <div className="enemy e3" />
             <div className="player-ship" />
           </div>
+          {paused && (
+            <div
+              className="crt-content"
+              style={{ background: "rgba(0,0,0,0.6)", zIndex: 5 }}
+            >
+              <div>
+                <div className="pixel neon-yellow" style={{ fontSize: 22 }}>
+                  EN PAUSA
+                </div>
+                <div
+                  className="mono"
+                  style={{
+                    fontSize: 11,
+                    color: "var(--ink-dim)",
+                    marginTop: 10,
+                    letterSpacing: "0.16em",
+                  }}
+                >
+                  PULSA REANUDAR PARA CONTINUAR
+                </div>
+              </div>
+            </div>
+          )}
         </div>
         <div className="crt-bottom">
           <span className="led">SEÑAL OK</span>
