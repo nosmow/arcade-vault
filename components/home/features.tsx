@@ -1,5 +1,5 @@
 import { FeatureIcon, type FeatureKind } from "@/components/home/feature-icon";
-import { Reveal } from "@/components/home/reveal";
+import { Reveal } from "@/components/reveal";
 import { SectionHead } from "@/components/home/section-head";
 
 type Feature = {
