@@ -1,14 +1,9 @@
-import Link from "next/link";
+import { Hero } from "@/components/home/hero";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="fade-in">
-      <section className="av-hero">
-        <h1>EL ARCADE CLÁSICO ESTÁ DE VUELTA</h1>
-        <Link href="/games" className="btn xl">
-          ▶ EXPLORAR JUEGOS
-        </Link>
-      </section>
+    <div className="home fade-in">
+      <Hero />
     </div>
   );
 }
