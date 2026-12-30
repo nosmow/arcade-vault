@@ -27,6 +27,11 @@ const LINKS: NavLink[] = [
     label: "Salón de la Fama",
     isActive: (path) => path === "/hall-of-fame",
   },
+  {
+    href: "/about",
+    label: "Acerca de",
+    isActive: (path) => path === "/about",
+  },
 ];
 
 export function Nav() {
