@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSession } from "@/components/session-provider";
 
 type NavLink = {
   href: string;
@@ -23,16 +24,8 @@ const LINKS: NavLink[] = [
   },
 ];
 
-const PANEL_LINKS: NavLink[] = [
-  ...LINKS,
-  {
-    href: "/login",
-    label: "Iniciar Sesión",
-    isActive: (path) => path === "/login",
-  },
-];
-
 export function Nav() {
+  const { user, signOut } = useSession();
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const panelRef = useRef<HTMLElement>(null);
@@ -61,6 +54,15 @@ export function Nav() {
     };
   }, [open]);
 
+  const panelLinks: NavLink[] = [
+    ...LINKS,
+    {
+      href: "/login",
+      label: user ? "Cuenta" : "Iniciar Sesión",
+      isActive: (path) => path === "/login",
+    },
+  ];
+
   return (
     <>
       <nav className="av-nav" aria-label="Principal">
@@ -78,9 +80,20 @@ export function Nav() {
           <span className="coin" />
           <span>CRÉDITOS · 03</span>
         </div>
-        <Link href="/login" className="btn auth-btn">
-          Iniciar Sesión
-        </Link>
+        {user ? (
+          <button
+            type="button"
+            className="btn ghost auth-btn"
+            onClick={signOut}
+            aria-label={`${user.name}: cerrar sesión`}
+          >
+            {user.name} ▾
+          </button>
+        ) : (
+          <Link href="/login" className="btn auth-btn">
+            Iniciar Sesión
+          </Link>
+        )}
         <button
           ref={hamburgerRef}
           type="button"
@@ -109,7 +122,7 @@ export function Nav() {
         <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>
           MENÚ
         </div>
-        <NavLinks links={PANEL_LINKS} onNavigate={() => setOpen(false)} />
+        <NavLinks links={panelLinks} onNavigate={() => setOpen(false)} />
         <div style={{ flex: 1 }} />
         <div
           className="pixel"
