@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Reveal } from "@/components/home/reveal";
 import { SectionHead } from "@/components/home/section-head";
 
 const PERKS = [
@@ -30,7 +31,7 @@ const FAQ = [
 
 export function Pricing() {
   return (
-    <section className="home-section">
+    <Reveal className="home-section">
       <SectionHead kicker="// 04" title="PRECIOS" color="green" />
       <div className="pricing-grid">
         <div className="price-card">
@@ -70,6 +71,6 @@ export function Pricing() {
           ))}
         </div>
       </div>
-    </section>
+    </Reveal>
   );
 }

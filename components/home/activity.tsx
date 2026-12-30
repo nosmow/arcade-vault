@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { Reveal } from "@/components/home/reveal";
 import { SectionHead } from "@/components/home/section-head";
 import { RECENT_SCORES, TOP_PLAYERS } from "@/lib/home";
 
 export function Activity() {
   return (
-    <section className="home-section">
+    <Reveal className="home-section">
       <SectionHead kicker="// 03" title="ACTIVIDAD EN VIVO" color="yellow" />
       <div className="activity-grid">
         <div className="activity-card">
@@ -45,6 +46,6 @@ export function Activity() {
           </div>
         </div>
       </div>
-    </section>
+    </Reveal>
   );
 }

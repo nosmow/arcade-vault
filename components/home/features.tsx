@@ -1,4 +1,5 @@
 import { FeatureIcon, type FeatureKind } from "@/components/home/feature-icon";
+import { Reveal } from "@/components/home/reveal";
 import { SectionHead } from "@/components/home/section-head";
 
 type Feature = {
@@ -37,7 +38,7 @@ const FEATURES: Feature[] = [
 
 export function Features() {
   return (
-    <section className="home-section">
+    <Reveal className="home-section">
       <SectionHead kicker="// 01" title="¿POR QUÉ ARCADE VAULT?" color="magenta" />
       <div className="feature-grid">
         {FEATURES.map(({ icon, title, desc, color }) => (
@@ -48,6 +49,6 @@ export function Features() {
           </div>
         ))}
       </div>
-    </section>
+    </Reveal>
   );
 }

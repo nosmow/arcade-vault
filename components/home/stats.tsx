@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/home/reveal";
+
 const STATS = [
   { value: "12+", unit: "JUEGOS", note: "Y CONTANDO" },
   { value: "MILES", unit: "DE PARTIDAS", note: "JUGADAS CADA DÍA" },
@@ -6,7 +8,7 @@ const STATS = [
 
 export function Stats() {
   return (
-    <section className="home-stats">
+    <Reveal className="home-stats">
       <div className="stats-inner">
         {STATS.map(({ value, unit, note }) => (
           <div key={value} className="stat-block">
@@ -16,6 +18,6 @@ export function Stats() {
           </div>
         ))}
       </div>
-    </section>
+    </Reveal>
   );
 }

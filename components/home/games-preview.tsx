@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { Reveal } from "@/components/home/reveal";
 import { SectionHead } from "@/components/home/section-head";
 import { GAMES } from "@/lib/games";
 
 export function GamesPreview() {
   return (
-    <section className="home-section">
+    <Reveal className="home-section">
       <SectionHead kicker="// 02" title="JUEGOS DISPONIBLES AHORA" color="cyan" />
       <div className="mini-rail">
         {GAMES.slice(0, 6).map((game) => (
@@ -24,6 +25,6 @@ export function GamesPreview() {
           VER TODOS LOS JUEGOS →
         </Link>
       </div>
-    </section>
+    </Reveal>
   );
 }
