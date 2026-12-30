@@ -2,10 +2,18 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-type RevealProps = { className: string; children: ReactNode };
+type RevealProps = {
+  className: string;
+  children: ReactNode;
+  "aria-hidden"?: boolean;
+};
 
 // Sección que aparece la primera vez que entra en pantalla.
-export function Reveal({ className, children }: RevealProps) {
+export function Reveal({
+  className,
+  children,
+  "aria-hidden": ariaHidden,
+}: RevealProps) {
   const ref = useRef<HTMLElement>(null);
   const [seen, setSeen] = useState(false);
 
@@ -24,7 +32,11 @@ export function Reveal({ className, children }: RevealProps) {
   }, [seen]);
 
   return (
-    <section ref={ref} className={`${className} reveal${seen ? " in" : ""}`}>
+    <section
+      ref={ref}
+      className={`${className} reveal${seen ? " in" : ""}`}
+      aria-hidden={ariaHidden}
+    >
       {children}
     </section>
   );

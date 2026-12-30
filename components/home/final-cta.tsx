@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Reveal } from "@/components/home/reveal";
+import { Reveal } from "@/components/reveal";
 
 export function FinalCta() {
   return (

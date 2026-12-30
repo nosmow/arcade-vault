@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/home/reveal";
+import { Reveal } from "@/components/reveal";
 
 const STATS = [
   { value: "12+", unit: "JUEGOS", note: "Y CONTANDO" },
