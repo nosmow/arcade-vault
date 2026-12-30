@@ -1128,6 +1128,11 @@
   .tk-s { font-family: var(--pixel); font-size: 11px; color: var(--yellow); text-shadow: 0 0 6px rgba(245,255,0,0.5); }
   .tk-t { font-size: 11px; color: var(--ink-faint); letter-spacing: 0.08em; }
   @media (max-width: 520px) { .tick-row { grid-template-columns: 1fr auto; row-gap: 4px; } .tk-mid, .tk-t { grid-column: 1 / -1; } }
+  /* en móvil las tarjetas se salían de la pantalla y solo cabían 4 puntuaciones */
+  .activity-card { min-width: 0; }
+  @media (max-width: 520px) { .ticker { max-height: none; } }
+  /* es un enlace: no centra su texto como un <button> */
+  .lb-link { text-align: center; }
 
   .top-list { padding: 10px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
   .top-row {
