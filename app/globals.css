@@ -1296,11 +1296,11 @@
   .faq-q { font-size: 10px; letter-spacing: 0.12em; color: var(--ink); margin-bottom: 8px; }
   .faq-a { font-family: var(--mono); font-size: 13px; color: var(--ink-dim); line-height: 1.6; }
 
-  /* ===== Home con movimiento reducido ===== */
+  /* ===== Home y Acerca de con movimiento reducido ===== */
   @media (prefers-reduced-motion: reduce) {
-    .home, .home *, .home *::before, .home *::after { animation: none !important; transition: none !important; }
+    :is(.home, .about), :is(.home, .about) *, :is(.home, .about) *::before, :is(.home, .about) *::after { animation: none !important; transition: none !important; }
     .home .tick-row { opacity: 1; } /* solo su animación las hacía visibles */
-    .home .feature-card:hover, .home .mini-card:hover, .home .btn:active { transform: none; }
+    .home .feature-card:hover, .home .mini-card:hover, .about .highlight:hover, :is(.home, .about) .btn:active { transform: none; }
   }
 
   /* ===== foco de teclado ===== */
