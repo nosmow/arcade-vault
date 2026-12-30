@@ -19,6 +19,18 @@ npx next typegen && npx tsc --noEmit   # comprobar tipos
 
 No hay framework de tests configurado.
 
+## Variables de entorno
+
+El formulario de `/about` envía los mensajes con [Resend](https://resend.com). Copia `.env.example` a `.env.local` y rellena:
+
+| Variable             | Contenido                                                                 |
+| -------------------- | ------------------------------------------------------------------------- |
+| `RESEND_API_KEY`     | Clave de Resend                                                           |
+| `CONTACT_FROM_EMAIL` | Remitente; sin dominio propio, `Arcade Vault <onboarding@resend.dev>`     |
+| `CONTACT_TO_EMAIL`   | Destino; con `onboarding@resend.dev`, el correo de la cuenta de Resend    |
+
+Son solo de servidor: no usar el prefijo `NEXT_PUBLIC_`. Sin ellas la aplicación compila y funciona, pero el formulario muestra un error al enviar.
+
 ## Usa Spec Driven Design
 
 Basado en `/spec` y `/spec-impl`, siguiendo las buenas prácticas recomendadas en [Klerith/fernando-skills](https://github.com/Klerith/fernando-skills):
