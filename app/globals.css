@@ -451,11 +451,13 @@
   .cover-snake::after {
     content: "";
     position: absolute; inset: 0;
-    background-image:
+    /* la plantilla usa background-image, que no admite posición ni tamaño, y no se dibujaba;
+       los tramos se anclan al centro para que encajen con cualquier tamaño de portada */
+    background:
       radial-gradient(circle at 70% 50%, var(--magenta) 0 6px, transparent 7px),
-      linear-gradient(90deg, var(--green) 0 40px, transparent 40px) 20% 50% / 200px 12px no-repeat,
-      linear-gradient(90deg, var(--green) 0 12px, transparent 12px) calc(20% + 40px) calc(50% - 12px)/12px 12px no-repeat,
-      linear-gradient(90deg, var(--green) 0 12px, transparent 12px) calc(20% + 28px) calc(50% - 12px)/12px 12px no-repeat;
+      linear-gradient(var(--green), var(--green)) calc(50% - 50px) 50% / 60px 12px no-repeat,
+      linear-gradient(var(--green), var(--green)) calc(50% - 26px) calc(50% - 18px) / 12px 24px no-repeat,
+      linear-gradient(var(--green), var(--green)) 50% calc(50% - 24px) / 40px 12px no-repeat;
     filter: drop-shadow(0 0 6px rgba(0,255,136,0.6));
   }
 

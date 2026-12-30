@@ -1,3 +1,6 @@
+import { GameCard } from "@/components/game-card";
+import { GAMES } from "@/lib/games";
+
 export default function Home() {
   return (
     <div className="fade-in">
@@ -7,6 +10,12 @@ export default function Home() {
           INSERTA UNA MONEDA PARA JUGAR <span className="blink">_</span>
         </div>
       </section>
+
+      <div className="av-grid">
+        {GAMES.map((game) => (
+          <GameCard key={game.id} game={game} />
+        ))}
+      </div>
     </div>
   );
 }
