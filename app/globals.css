@@ -956,6 +956,9 @@
     .av-hall { padding: 0 16px; }
     .av-detail { padding: 0 16px; margin: 24px auto; }
     .av-player { padding: 0 16px 32px; }
+    /* el botón de guardar se salía del modal */
+    .modal .input-row { flex-wrap: wrap; }
+    .modal .input-row input, .modal .input-row .btn { flex: 1 1 100%; }
   }
 
   /* misc */
