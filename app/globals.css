@@ -950,6 +950,8 @@
 
   @media (max-width: 720px) {
     .hall-table .th, .hall-table .tr { grid-template-columns: 50px 1fr 90px 90px; font-size: 12px; padding: 10px 12px; }
+    /* a 12px, PUNTUACIÓN no cabía en su columna y creaba scroll horizontal */
+    .hall-table .th { font-size: 8px; letter-spacing: 0; }
     .av-grid { padding: 0 16px; }
     .av-hero { padding: 36px 16px 16px; }
     .av-filters { padding: 0 16px; }
