@@ -14,8 +14,13 @@ type NavLink = {
 const LINKS: NavLink[] = [
   {
     href: "/",
+    label: "Inicio",
+    isActive: (path) => path === "/",
+  },
+  {
+    href: "/games",
     label: "Biblioteca",
-    isActive: (path) => path === "/" || path.startsWith("/games/"),
+    isActive: (path) => path === "/games" || path.startsWith("/games/"),
   },
   {
     href: "/hall-of-fame",
