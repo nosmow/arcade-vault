@@ -1187,6 +1187,7 @@
   .pc-list { list-style: none; padding: 0; margin: 10px 0 4px; display: flex; flex-direction: column; gap: 8px; }
   .pc-list li { font-family: var(--mono); font-size: 13px; color: var(--ink); letter-spacing: 0.02em; }
   .pc-list li::first-letter { color: var(--green); }
+  .price-card .btn { text-align: center; }
   .pc-foot { text-align: center; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); letter-spacing: 0.1em; margin-top: 4px; }
   .pc-stamp {
     position: absolute; top: -18px; right: -18px;
