@@ -963,6 +963,14 @@
     .modal .input-row input, .modal .input-row .btn { flex: 1 1 100%; }
   }
 
+  /* ===== foco de teclado ===== */
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  /* hacia dentro: el clip-path de .btn recorta el contorno exterior */
+  .btn:focus-visible { outline-offset: -6px; }
+  /* el enlace del título cubre toda la tarjeta: el foco se marca en ella */
+  .card:has(> .meta > .title:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .card .title:focus-visible { outline: none; }
+
   /* misc */
   .divider { height: 1px; background: var(--line); margin: 8px 0; }
   .fade-in { animation: fadeIn 240ms ease-out; }
